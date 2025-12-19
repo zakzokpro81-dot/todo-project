@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+     <style>
+      body {
+        font-family: Arial;
+      }
+
+      .title {
+        font-size: 25px;
+      }
+
+      .login-input {
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border-width: 1px;
+        width: 200px;
+      }
+
+      .login-button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        margin-right: 5px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+  
+      .btnOn{
+      background-color: rgb(25, 135, 84);
+      color:white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btnOff{
+      background-color: rgb(220, 53, 69);
+      color:white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    </style>
+    
+  </head>
+  <body>
+    <div class="js-container"></div>
+    </script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function Timer (){
+           const currentTimeVar=dayjs().format('HH:mm:ss')
+        const [currentTime,setCurrentTime]=React.useState()
+            
+        const currentTimeRef = React.useRef(null);
+         React.useEffect(() => {
+        //  const containerElem = currentTimeRef.current;
+        //  const containerElem =  setCurrentTime(currentTimeVar);
+        
+          setInterval(()=>setCurrentTime(currentTimeVar),1000)
+          
+        });
+
+     
+        return(
+          <div>
+            <p> Current Time:{currentTime} </p>
+            </div>
+        )
+
+      }
+      function On (){
+        const [isButtonOn,setIsButtonOn]=React.useState(true)
+        
+       
+        function btnState(){
+         isButtonOn===true?setIsButtonOn(false):setIsButtonOn(true)
+        }
+        return(
+          <div>
+            <div >
+            <div>
+            <input placeholder="Email" className="login-input" />
+            </div>
+            <div>
+            <input placeholder="Sign up"type={isButtonOn?"password":""} className="login-input" />
+              </div>
+              </div>
+              <div>
+            <button className="login-button" >Login</button>
+            <button className="login-button">Sign up</button>
+            </div>
+            <button className={isButtonOn?"btnOn":"btnOff"}
+            
+            onClick={btnState}
+            >{isButtonOn?"On":"Off"}</button>
+            </div>
+        )
+      }
+
+      function App(){
+        return(
+          <div>
+            <Timer />
+            <p className="title">Hello, welcome to my website</p>
+            <On />
+          </div>
+        )
+      }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
