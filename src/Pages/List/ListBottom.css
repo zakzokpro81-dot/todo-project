@@ -1,0 +1,12 @@
+.list bottom {
+  all: unset;
+   align-self: stretch;
+    background-color: beige;
+display: flex;
+  flex-direction: column;
+   justify-content: space-between;
+min-height: 6cm;
+
+}
+
+
