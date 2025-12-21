@@ -10,6 +10,16 @@
   display: flex;
 }
 
+.task-container {
+  max-height: 10cm;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.task-container::-webkit-scrollbar {
+  display: none;
+}
+
 .header-container {
   color: #ddd;
   display: flex;
@@ -34,6 +44,13 @@
   padding: 8px;
   outline: none;
   color: #ddd;
+  width: "100%";
+}
+
+.list-title {
+  background-color: #1a3d2e;
+  display: flex;
+  min-width: 187px;
 }
 
 .list-menu-btn {
@@ -73,7 +90,7 @@
   justify-content: center;
 }
 
-.list-right {
+.list-options {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -85,8 +102,53 @@
   border: 1px solid #0fddbb;
   padding: 10px;
   width: 6cm;
+  min-height: 2cm;
+  color: #fff;
+  margin: 20px;
+}
+
+.delete-container {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #2d5a45;
+  border-radius: 20px;
+  border: 1px solid #0fddbb;
+  padding: 10px;
+  width: 6cm;
   height: 2cm;
   color: #fff;
+}
+
+.confirm-cancel {
+  flex-direction: row;
+  display: flex;
+
+  justify-content: space-between;
+  margin: 5px;
+  border: 40px;
+
+  color: #ddd;
+}
+.confirm {
+  margin: 10px;
+  background-color: rgba(192, 4, 4, 0.705);
+  border-radius: 20px;
+  cursor: pointer;
+  width: 80px;
+  justify-content: center;
+  display: flex;
+}
+.cancel {
+  margin: 10px;
+  background-color: rgb(10, 163, 87);
+  border-radius: 10px;
+  cursor: pointer;
+  width: 80px;
+  justify-content: center;
+  display: flex;
 }
 
 .list-middel-header {
