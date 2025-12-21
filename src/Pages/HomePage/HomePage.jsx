@@ -5,12 +5,16 @@ import "./HomePage.css";
 export function HomePage() {
   const [lists, setLists] = useState([]);
 
+  const handleDeleteList = (id) => {
+    setLists((prev) => prev.filter((list) => list.id !== id));
+  };
   function addNewList() {
-    const addNewList = [
-      ...newList,
-      <ListContainer key={crypto.randomUUID()} />,
-    ];
-    setNewList(addNewList);
+    setLists((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+      },
+    ]);
   }
 
   return (
