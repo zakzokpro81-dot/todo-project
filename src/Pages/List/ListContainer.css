@@ -20,7 +20,13 @@ align-items: center;
 margin: 20px;
 width: 6cm;
 height: 1cm;
+}
 
+.add-task-btn {
+  color: #ddd;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 
 .list-left{
