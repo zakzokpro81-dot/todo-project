@@ -1,19 +1,122 @@
+
 .list-container{
+flex-direction: column;   
+  gap: 16px;              
+   align-items: center;
   background-color: #1A3D2E;
-  margin-top: 3cm;
   border-radius: 20px;
-  color: #fff;
-  width: 10cm;
-  min-height: 10cm;
-   flex-direction: column;
-    justify-content: space-between;
-    display: flex;
-    
+  width: 7cm;
+  min-height: 5cm;
+  justify-content: space-between;
+   display: flex;
+
 }
+
+.header-container{
+   
+display: flex;  
+justify-content: space-between;
+align-items: center;
+margin: 20px;
+width: 6cm;
+height: 1cm;
+
+}
+
+.list-left{
+ background-color: #1fec94;
+  outline: none;
+  border: 0cm;
+  margin: 0cm;
+  max-width: 3cm;
+}
+
+.list-menu-btn{
+  background-color: #1fec94;
+  border: 0cm;
+  margin: 0cm;
+}
+
+.counter {
+  width: 20px;
+  height: 20px;
+
+  background-color: rgba(143, 238, 197, 0.5);
+  border: 2px solid rgba(0, 0, 0, 0.3);       
+
+  border-radius: 50%; 
+  margin: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.list-right{
+  display: flex;  
+  flex-direction: row;   
+  align-items: center;   
+}
+
+
 
 
 .list-middel{
 
   background-color: #2D5A45;
+  border-radius: 20px;
+  border: 1px solid #0fddbb;
+  padding: 10px;
+  width: 6cm;
+  height: 2cm;
+  color: #fff;
+  
 }
+
+
+.edit-pen {
+  display: none;
+}
+
+.list-middel:hover .edit-pen {
+  display: block;
+}
+
+.task-delet {
+  display: none;
+}
+
+.list-middel:hover .task-delet {
+  display: block;
+}
+
+
+
+
+
+
+
+
+
+.list-bottom{
+  background-color: #1A3D2E;
+   
+display: flex;
+  flex-direction: column;
+   justify-content: space-between;
+   align-items: center;
+   border-radius: 20px;
+   
+
+}
+
+
+.input-title{
+ 
+}
+.input-desception{
+
+}
+
 

@@ -1,6 +1,5 @@
-import "./ListHeader.css"
 import { useState } from "react";
-export function ListHeader ({tasks}){
+export function ListHeader ({tasks  }){
       const [isInputOn, setIsInputOn] = useState(false );
   const [inputValue, setInputValue] = useState("title");
 
@@ -10,17 +9,25 @@ export function ListHeader ({tasks}){
   function inputChange(event) {
     setInputValue(event.target.value);
   }
+  function deletList(){
+
+ 
+
+  }
   const count= (tasks.length || 0)
     return(
         <>
         <div className="header-container">
         <div className="list-left">
-          {isInputOn && ( <input onBlur={inputEdit} onChange={inputChange} />)}
+          {isInputOn && ( <input className="list-left" onBlur={inputEdit} onChange={inputChange} />)}
           {!isInputOn && ( <label onClick={inputEdit}>{inputValue}</label>)}
         </div>
         <div className="list-right">
           <div className="counter">{count}</div>
-          <button className="list-menu-btn">⋯</button>
+          <div>
+          <button className="list-menu-btn"
+          onClick={deletList}>⋯</button>
+          </div>
         </div>
       </div>
         </>
