@@ -13,6 +13,7 @@ export function ListContainer({ id, onDelete }) {
 
   function deletConfirm() {
     setConfirm((prev) => !prev);
+    console.log("Hello");
   }
 
   return (
