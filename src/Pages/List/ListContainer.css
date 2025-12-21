@@ -1,25 +1,23 @@
-
-.list-container{
-flex-direction: column;   
-  gap: 16px;              
-   align-items: center;
-  background-color: #1A3D2E;
+.list-container {
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  background-color: #1a3d2e;
   border-radius: 20px;
   width: 7cm;
   min-height: 5cm;
   justify-content: space-between;
-   display: flex;
-
+  display: flex;
 }
 
-.header-container{
-   
-display: flex;  
-justify-content: space-between;
-align-items: center;
-margin: 20px;
-width: 6cm;
-height: 1cm;
+.header-container {
+  color: #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
+  width: 6cm;
+  height: 1cm;
 }
 
 .add-task-btn {
@@ -29,16 +27,18 @@ height: 1cm;
   align-items: center;
 }
 
-.list-left{
- background-color: #1fec94;
+.list-input-title {
+  background-color: #1a3d2e;
+  border: 1px #ddd solid;
+  border-radius: 8px;
+  padding: 8px;
   outline: none;
-  border: 0cm;
-  margin: 0cm;
-  max-width: 3cm;
+  color: #ddd;
 }
 
-.list-menu-btn{
-  background-color: #1fec94;
+.list-menu-btn {
+  background-color: #1a3d2e;
+  color: #ddd;
   border: 0cm;
   margin: 0cm;
 }
@@ -62,10 +62,10 @@ height: 1cm;
   width: 20px;
   height: 20px;
 
-  background-color: rgba(143, 238, 197, 0.5);
-  border: 2px solid rgba(0, 0, 0, 0.3);       
-
-  border-radius: 50%; 
+  background-color: #2d5a45;
+  border: 2px solid #04301c;
+  color: #ddd;
+  border-radius: 50%;
   margin: 5px;
 
   display: flex;
@@ -73,28 +73,32 @@ height: 1cm;
   justify-content: center;
 }
 
-
-.list-right{
-  display: flex;  
-  flex-direction: row;   
-  align-items: center;   
+.list-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 
-
-
-
-.list-middel{
-
-  background-color: #2D5A45;
+.list-middel {
+  background-color: #2d5a45;
   border-radius: 20px;
   border: 1px solid #0fddbb;
   padding: 10px;
   width: 6cm;
   height: 2cm;
   color: #fff;
-  
 }
 
+.list-middel-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 20px;
+  max-height: 20px;
+  border: 0px;
+  margin: 0px;
+  background-color: aqua;
+}
 
 .edit-pen {
   display: none;
@@ -112,32 +116,18 @@ height: 1cm;
   display: block;
 }
 
+.list-bottom {
+  background-color: #1a3d2e;
 
-
-
-
-
-
-
-
-.list-bottom{
-  background-color: #1A3D2E;
-   
-display: flex;
+  display: flex;
   flex-direction: column;
-   justify-content: space-between;
-   align-items: center;
-   border-radius: 20px;
-   
-
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  cursor: pointer;
 }
 
-
-.input-title{
- 
+.input-title {
 }
-.input-desception{
-
+.input-desception {
 }
-
-
