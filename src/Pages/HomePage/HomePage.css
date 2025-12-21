@@ -1,0 +1,36 @@
+.home-page {
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  background-color: #0d2818;
+  margin-top: 2cm;
+  border: 1cm;
+  align-items: flex-start;
+}
+
+.lists-container {
+  background-color: #0d2818;
+  border-radius: 20px;
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-start;
+  display: flex;
+  margin-right: 0px;
+  margin: 10px;
+}
+
+.add-new-list {
+  background-color: #2d5a45;
+  border-radius: 20px;
+  outline: 2px dashed #203c2b;
+  padding: 10px;
+  width: 6cm;
+  height: 2cm;
+  color: #fff;
+  margin-left: 0px;
+  margin: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
