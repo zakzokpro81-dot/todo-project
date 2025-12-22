@@ -18,7 +18,8 @@ export function ListFooter({
   }
   function tasksChange() {
     setIsInputOn((prev) => !prev);
-
+  }
+  function taskConfirm() {
     if (title === "") {
       setNoTask("There are no Title");
     } else {
@@ -32,33 +33,57 @@ export function ListFooter({
       setNoTask("");
     }
   }
+  function cancelTask() {
+    setIsInputOn((prev) => !prev);
+    setTitle("");
+    setArea("");
+    setNoTask("");
+  }
 
   return (
     <>
-      <div className="list-bottom">
+      <div className="list-footer">
         {isInputOn && (
-          <div>
-            <div>{noTask}</div>
-            <div className="input-title">
+          <>
+            <div>
               <input
+                className="input-title"
                 placeholder="Title"
                 onChange={titleChange}
                 value={title}
               ></input>
             </div>
-            <div className="input-desception">
+            <div>
               <textarea
+                className="input-desception"
                 placeholder="Descreption"
-                onChange={areaChange}
                 value={area}
+                onChange={(e) => {
+                  areaChange;
+                  setArea(e.target.value);
+                  e.target.style.height = "auto";
+                  e.target.style.height = e.target.scrollHeight + "px";
+                }}
               ></textarea>
             </div>
+            <div className="noTaskTitle">{noTask}</div>
+            <div className="confirm-cancel">
+              <div className="confirm" onClick={taskConfirm}>
+                Confirm
+              </div>
+              <div> </div>
+              <div className="cancel" onClick={cancelTask}>
+                Cancel
+              </div>
+            </div>
+          </>
+        )}
+        {!isInputOn && (
+          <div className="add-task-btn" onClick={tasksChange}>
+            <div className="plus"> +</div>
+            Add Task
           </div>
         )}
-        <div className="add-task-btn" onClick={tasksChange}>
-          <div className="plus"> +</div>
-          Add Task
-        </div>
       </div>
     </>
   );
