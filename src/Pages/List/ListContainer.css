@@ -5,19 +5,24 @@
   background-color: #1a3d2e;
   border-radius: 20px;
   width: 7cm;
-  min-height: 5cm;
+  min-height: 7cm;
   justify-content: space-between;
   display: flex;
 }
 
 .task-container {
-  max-height: 10cm;
+  max-height: 6cm;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .task-container::-webkit-scrollbar {
   display: none;
+}
+
+.task-area {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .header-container {
@@ -28,6 +33,32 @@
   margin: 20px;
   width: 6cm;
   height: 1cm;
+}
+
+.task-header {
+  color: #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.task-options-menu {
+  background-color: #145036cc;
+
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color: chocolate;
+}
+
+.edit-task-option {
+  display: none;
+}
+
+.list-middel:hover .edit-task-option {
+  display: block;
+  cursor: pointer;
+  color: #ddd;
 }
 
 .add-task-btn {
@@ -178,18 +209,40 @@
   display: block;
 }
 
-.list-bottom {
+.list-footer {
   background-color: #1a3d2e;
-
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   border-radius: 20px;
-  cursor: pointer;
+
+  width: 100%;
+
+  color: #fff;
 }
 
 .input-title {
+  background-color: #1a3d2e;
+  border: 1px #ddd solid;
+  border-radius: 8px;
+  padding: 8px;
+  outline: none;
+  color: #ddd;
+  width: 6cm;
 }
 .input-desception {
+  background-color: #1a3d2e;
+  border: 1px #ddd solid;
+  border-radius: 8px;
+  padding: 8px;
+  outline: none;
+  color: #ddd;
+  width: 6cm;
+  resize: none;
+  overflow: hidden;
+}
+
+.noTaskTitle {
+  color: red;
 }
