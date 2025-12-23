@@ -10,6 +10,9 @@ export function ListFooter({
   const [noTask, setNoTask] = useState("");
   const [isInputOn, setIsInputOn] = useState(false);
 
+  function changeisInputOn(){
+    setIsInputOn((prev)=>!prev)
+  }
   function titleChange(event) {
     setTitle(event.target.value);
   }
@@ -31,6 +34,7 @@ export function ListFooter({
       setTitle("");
       setArea("");
       setNoTask("");
+      changeisInputOn()
     }
   }
   function cancelTask() {
@@ -69,7 +73,7 @@ export function ListFooter({
             <div className="noTaskTitle">{noTask}</div>
             <div className="confirm-cancel">
               <div className="confirm" onClick={taskConfirm}>
-                Confirm
+                Ok
               </div>
               <div> </div>
               <div className="cancel" onClick={cancelTask}>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState ,useRef,useLayoutEffect } from "react";
 import "./TaskContainer.css";
 export function TaskContainer({
   tasks,
@@ -14,6 +14,7 @@ export function TaskContainer({
   const [newArea, setNewArea] = useState("");
   const [noTask, setNoTask] = useState("");
   const [isCompleted, setIscompleted] = useState(false);
+
 
   function changeisCompleted() {
     setIscompleted((prev) => !prev);
@@ -78,7 +79,12 @@ export function TaskContainer({
     <>
       {tasks.map((task) => {
         return (
-          <div key={task.id} className="list-middel">
+          <div 
+           
+             key={task.id}
+            className="list-middel"
+             >
+            
             {
               <>
                 <div className="task-header">
@@ -168,7 +174,7 @@ export function TaskContainer({
                       changeTitleArea();
                     }}
                   >
-                    Confirm
+                    Ok
                   </div>
                   <div> </div>
                   <div className="cancel" onClick={cancelTask}>
@@ -191,7 +197,7 @@ export function TaskContainer({
                       changetasiskDelete;
                     }}
                   >
-                    Confirm
+                    Ok
                   </div>
                   <div> </div>
                   <div className="cancel" onClick={changetasiskDelete}>

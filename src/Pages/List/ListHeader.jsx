@@ -1,7 +1,16 @@
-import { useState } from "react";
+import { useState,useRef,useEffect } from "react";
 export function ListHeader({ tasks, onDelete, deletConfirm }) {
   const [isInputOn, setIsInputOn] = useState(false);
   const [inputValue, setInputValue] = useState("Title");
+  const inputRef = useRef(null);
+
+useEffect(() => {
+  if (isInputOn) {
+    inputRef.current.focus();
+    inputRef.current.select();
+ 
+  }
+}, [isInputOn]);
 
   function inputEdit() {
     setIsInputOn((prev) => !prev);
@@ -21,6 +30,8 @@ export function ListHeader({ tasks, onDelete, deletConfirm }) {
         <div>
           {isInputOn && (
             <input
+            ref={inputRef}
+            type="text"
               className="list-input-title"
               onBlur={inputEdit}
               onChange={inputChange}
@@ -28,7 +39,7 @@ export function ListHeader({ tasks, onDelete, deletConfirm }) {
             ></input>
           )}
           {!isInputOn && (
-            <label className="list-title" onClick={inputEdit}>
+            <label  className="list-title" onClick={inputEdit}>
               {inputValue}
             </label>
           )}

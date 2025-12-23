@@ -8,7 +8,7 @@ export function DeleteConfirm({ onDelete, deletConfirm }) {
         </div>
         <div className="confirm-cancel">
           <div className="confirm" onClick={onDelete}>
-            Confirm
+            Ok
           </div>
           <div> </div>
           <div className="cancel" onClick={deletConfirm}>

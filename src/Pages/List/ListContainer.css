@@ -11,14 +11,12 @@
 }
 
 .task-container {
-  max-height: 6cm;
+  max-height: 10cm;
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: auto;
+  margin-top: 0px;
 }
 
-.task-container::-webkit-scrollbar {
-  display: none;
-}
 
 .task-area {
   overflow-wrap: break-word;
@@ -30,7 +28,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 20px;
+  margin: 10px;
+  margin-bottom: 0px;
   width: 6cm;
   height: 1cm;
 }
@@ -66,6 +65,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
+  cursor: pointer;
 }
 
 .list-input-title {
@@ -76,12 +76,14 @@
   outline: none;
   color: #ddd;
   width: "100%";
+  
 }
 
 .list-title {
   background-color: #1a3d2e;
   display: flex;
   min-width: 187px;
+  cursor: pointer;
 }
 
 .list-menu-btn {
@@ -89,6 +91,7 @@
   color: #ddd;
   border: 0cm;
   margin: 0cm;
+  cursor: pointer;
 }
 
 .plus {
