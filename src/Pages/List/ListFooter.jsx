@@ -7,8 +7,10 @@ export function ListFooter({
   setArea,
   title,
   area,
+  isInputOn,
+  setIsInputOn,
 }) {
-  const [isInputOn, setIsInputOn] = useState(false);
+  //  const [isInputOn, setIsInputOn] = useState(false);
 
   function changeisInputOn() {
     setIsInputOn((prev) => !prev);
@@ -27,6 +29,7 @@ export function ListFooter({
             area={area}
             isInputOn={isInputOn}
             setIsInputOn={setIsInputOn}
+            changeisInputOn={changeisInputOn}
           />
         )}
         {!isInputOn && (

@@ -1,4 +1,4 @@
-import { useState ,useRef,useEffect} from "react";
+import { useState, useRef, useEffect } from "react";
 import { TaskContainer } from "./TaskContainer";
 import { ListFooter } from "./ListFooter";
 import "./ListContainer.css";
@@ -10,13 +10,15 @@ export function ListContainer({ id, onDelete }) {
   const [area, setArea] = useState("");
   const [tasks, setTasks] = useState([]);
   const [confirm, setConfirm] = useState(false);
-  const divref= useRef(null)
+  const [isInputOn, setIsInputOn] = useState(false);
+  const divref = useRef(null);
 
-  useEffect(()=>{
-    const aaaa = divref.current
-    if( aaaa  )
-  {aaaa.scrollTop =aaaa.scrollHeight}
-  },[tasks])
+  useEffect(() => {
+    const aaaa = divref.current;
+    if (aaaa) {
+      aaaa.scrollTop = aaaa.scrollHeight;
+    }
+  }, [tasks]);
   function deletConfirm() {
     setConfirm((prev) => !prev);
     console.log("Hello");
@@ -29,7 +31,7 @@ export function ListContainer({ id, onDelete }) {
         onDelete={() => onDelete(id)}
         deletConfirm={deletConfirm}
       />
-      <div className="task-container"  ref={divref}>
+      <div className="task-container" ref={divref}>
         {" "}
         {confirm === false && (
           <TaskContainer tasks={tasks} setTasks={setTasks} />
@@ -48,6 +50,8 @@ export function ListContainer({ id, onDelete }) {
         setArea={setArea}
         title={title}
         area={area}
+        setIsInputOn={setIsInputOn}
+        isInputOn={isInputOn}
       />
     </div>
   );

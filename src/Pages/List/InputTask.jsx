@@ -8,6 +8,7 @@ export function InputTask({
   area,
   isInputOn,
   setIsInputOn,
+  changeisInputOn,
 }) {
   const [noTask, setNoTask] = useState("");
 
@@ -38,11 +39,11 @@ export function InputTask({
       setTitle("");
       setArea("");
       setNoTask("");
-      setIsInputOn((prev) => !prev);
+      changeisInputOn();
     }
   }
   function cancelTask() {
-    setIsInputOn((prev) => !prev);
+    setIsInputOn(false);
     setTitle("");
     setArea("");
     setNoTask("");
