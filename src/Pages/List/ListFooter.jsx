@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 export function ListFooter({
   setTasks,
   tasks,
@@ -9,9 +9,17 @@ export function ListFooter({
 }) {
   const [noTask, setNoTask] = useState("");
   const [isInputOn, setIsInputOn] = useState(false);
+  const inputRef = useRef(null);
 
-  function changeisInputOn(){
-    setIsInputOn((prev)=>!prev)
+  useEffect(() => {
+    if (isInputOn) {
+      inputRef.current.focus();
+      inputRef.current.select();
+    }
+  }, [isInputOn]);
+
+  function changeisInputOn() {
+    setIsInputOn((prev) => !prev);
   }
   function titleChange(event) {
     setTitle(event.target.value);
@@ -19,9 +27,7 @@ export function ListFooter({
   function areaChange(event) {
     setArea(event.target.value);
   }
-  function tasksChange() {
-    setIsInputOn((prev) => !prev);
-  }
+
   function taskConfirm() {
     if (title === "") {
       setNoTask("There are no Title");
@@ -34,7 +40,7 @@ export function ListFooter({
       setTitle("");
       setArea("");
       setNoTask("");
-      changeisInputOn()
+      changeisInputOn();
     }
   }
   function cancelTask() {
@@ -51,6 +57,7 @@ export function ListFooter({
           <>
             <div>
               <input
+                ref={inputRef}
                 className="input-title"
                 placeholder="Title"
                 onChange={titleChange}
@@ -83,7 +90,7 @@ export function ListFooter({
           </>
         )}
         {!isInputOn && (
-          <div className="add-task-btn" onClick={tasksChange}>
+          <div className="add-task-btn" onClick={changeisInputOn}>
             <div className="plus"> +</div>
             Add Task
           </div>
